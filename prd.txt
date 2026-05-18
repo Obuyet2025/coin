@@ -1,0 +1,2660 @@
+
+
+McCoin Virtual Assets L.L.C.
+
+
+
+
+VARA-Licensed VASP — Dubai World Trade Centre
+
+Governance & Operational Intelligence Platform
+
+Product Requirements Document
+
+Version 1.0 — May 2026 — CONFIDENTIAL
+
+Document Type
+
+Product Requirements Document (PRD)
+
+Platform
+
+McCoin Governance & Operational Intelligence Platform
+
+Version
+
+1.0 — Initial Release
+
+Status
+
+Ready for Engineering Review
+
+Author
+
+McCoin Management — CEO Office
+
+Recipients
+
+Senior Frontend Engineer · Senior Backend Engineer · CTO
+
+Date
+
+May 2026
+
+Confidentiality
+
+STRICTLY CONFIDENTIAL — McCoin Internal Use Only
+
+
+
+
+1. Executive Summary
+
+McCoin Virtual Assets L.L.C. is a VARA-licensed Virtual Asset Service Provider (VASP) operating under the Dubai Virtual Assets Regulatory Authority (VARA). The company holds License No. 1206677, is registered at Dubai World Trade Centre, and operates as a retail-only, non-custodial brokerage model. Capital is held at Zand Bank; custody is managed through Hex Trust MENA FZE.
+
+
+
+
+1.1 Platform Purpose
+
+This document defines the complete product requirements for the McCoin Governance & Operational Intelligence Platform — a purpose-built, internal enterprise-grade platform that operationalises the entire McCoin Operating Framework (MOF).
+
+
+
+The platform serves as the Single Source of Operational Truth for the organisation. Every operational flow, policy, SOP, approval, ownership assignment, control, risk, escalation, regulatory trigger, audit trail, KPI, and governance decision must exist and be tracked inside the platform.
+
+
+
+The platform eliminates dependency on Excel, WhatsApp, undocumented approvals, and tribal knowledge. It becomes McCoin&apos;s operational brain, governance engine, audit evidence centre, execution tracker, and escalation hub.
+
+
+
+
+1.2 Strategic Objectives
+
+
+Full VARA regulatory compliance operationalised and demonstrable in real time
+
+
+Audit-ready evidence centre for VARA inspections, internal audits (UHY James Advisory), and Board governance
+
+
+Phase-gated implementation tracker enforcing McCoin&apos;s 5-phase MOF rollout
+
+
+Role-driven intelligence so every function (CEO, COO, HR, MLRO, CISO, CFO, Product) sees only what is operationally relevant to them
+
+
+Exception-driven alerting so blockers, overdue items, and escalations are surfaced automatically — not discovered manually
+
+
+Regulatory cascade engine that automatically maps regulation changes to impacted policies, SOPs, and controls
+
+
+Board-reporting-ready output aligned to VARA quarterly reporting cycles
+
+
+
+
+1.3 Platform Identity
+
+Platform Name
+
+McCoin Governance & Operational Intelligence Platform
+
+Internal Codename
+
+MOF Platform
+
+Target Users
+
+CEO, COO, MLRO, CCO, CISO, CFO, HR, Product, Internal Audit, Board
+
+Deployment
+
+Cloud-hosted (AWS), internal web application, mobile-responsive
+
+Data Sensitivity
+
+CONFIDENTIAL — All data is company-sensitive and regulator-relevant
+
+Regulatory Context
+
+VARA Rulebooks; Federal Decree Law No. 10/2025; UAE Labor Law; PDPL; FATF Rec. 16
+
+
+
+
+2. Product Architecture & Module Map
+
+The platform is composed of 12 interconnected modules. Each module is independently functional but architecturally relational — objects in one module are linked to objects in others, creating a fully traceable governance chain.
+
+
+
+#
+
+Module
+
+Category
+
+Primary Purpose
+
+M01
+
+Governance Framework Engine
+
+Foundation
+
+Layer hierarchy, object relationships, regulatory linkage
+
+M02
+
+Flow Inventory Engine
+
+Operations
+
+15 critical flows, tier/criticality, RACI, SOP linkage, status lifecycle
+
+M03
+
+Document Management System
+
+Foundation
+
+Versioned policies, SOPs, work instructions — approval workflow, expiry, acknowledgment
+
+M04
+
+Approval Engine
+
+Governance
+
+Multi-step approval chains, SLA timers, delegations, e-signature log, audit trail
+
+M05
+
+RACI & Accountability Engine
+
+Governance
+
+Responsibility matrix across flows, documents, controls, audits, escalations
+
+M06
+
+Phase Tracker
+
+Operations
+
+54 phase-gated deliverables across 5 phases, role-filtered, dependency-enforced
+
+M07
+
+Control & Risk Register
+
+Risk
+
+Risk scoring, control effectiveness, exception management, remediation tracking
+
+M08
+
+Regulatory Cascade Engine
+
+Compliance
+
+Reg change triggers automatic impact mapping, task creation, evidence tracking
+
+M09
+
+KPI & Control Testing
+
+Risk
+
+Scheduled testing, effectiveness scoring, department KPI dashboards
+
+M10
+
+Incident & Escalation Manager
+
+Operations
+
+Operational, AML, cyber incidents — escalation matrix, VARA notification tracking
+
+M11
+
+Audit Trail & Evidence Centre
+
+Governance
+
+Immutable action log, evidence attachments, audit pack generation
+
+M12
+
+Role-Specific Dashboards
+
+UX
+
+CEO, COO, HR, CIO/CISO, Product — each sees contextual operational intelligence
+
+
+
+
+2.1 Relational Architecture Principle
+
+The most critical architectural requirement of this platform is relational completeness. Every object must be linkable to every other relevant object. This is not a collection of independent modules — it is a governance graph.
+
+
+
+Example relationship chains:
+
+
+Regulation → Board Policy → Operational Policy → SOP → Work Instruction → Control → KPI → Escalation
+
+
+Flow → RACI (owner, accountable) → SOP → Control → Risk → Exception → Remediation Task
+
+
+Regulation Change → Impact Assessment → Policy Update Task → SOP Update Task → Staff Training Task → Evidence → Audit Closed
+
+
+Phase 1 Deliverable → Completion Status → Phase 2 Gate → Phase 2 Deliverables Unlocked
+
+
+
+Without this relational model, the platform cannot function as an enterprise governance engine. It would degrade into a task list, which is explicitly not the intent.
+
+
+
+
+3. Module Specifications
+
+
+
+M01 — Governance Framework Engine
+
+The foundational layer of the entire platform. Defines and maintains the McCoin Operating Framework (MOF) structure: 4 layers, 5 phases, policy hierarchy, and all inter-object relationships.
+
+
+
+3.1.1 Core Requirements
+
+
+Create and manage a 4-layer governance hierarchy: Layer 0 (Regulatory Intelligence) → Layer 1 (Governance/CEO/Board) → Layer 2 (MOF: 5 Phases + 3LoD + Cascade) → Layer 3 (Customer-Facing)
+
+
+Map any object (policy, SOP, control, risk, KPI) to its governing layer and to one or more regulatory references
+
+
+Framework hierarchy is configurable by administrators only — not modifiable by general users
+
+
+Visual framework map showing all layers, objects, and relationships (read-only for most roles)
+
+
+
+3.1.2 Object Model
+
+
+Framework objects: Layer, Phase, Policy, SOP, Work Instruction, Control, Risk, KPI, Flow, Approval, Escalation
+
+
+Each object has: id, type, title, description, status, owner (FK to user), approver (FK to user), VARA_ref, created_at, updated_at, version
+
+
+Relationship table: object_id (source), object_id (target), relationship_type (e.g. GOVERNS, IMPLEMENTS, LINKED_TO, BLOCKS)
+
+
+Status lifecycle per object type — see Section 5.1
+
+
+
+
+
+M02 — Flow Inventory Engine
+
+Manages the 15 critical operational flows (F01–F15) that constitute McCoin&apos;s operational model. Each flow is the atomic unit of the operating framework — every policy, SOP, control, and KPI traces back to a flow.
+
+
+
+3.2.1 Flow Object Attributes
+
+Field
+
+Type
+
+Description
+
+flow_id
+
+VARCHAR(10)
+
+F01–F15 — immutable primary key
+
+name
+
+VARCHAR(255)
+
+Full flow name
+
+description
+
+TEXT
+
+Full operational description
+
+tier
+
+ENUM(1,2,3)
+
+T1=pre-go-live, T2=30 days, T3=90 days
+
+criticality
+
+ENUM(critical,high,medium,low)
+
+Operational impact if flow fails
+
+department
+
+FK → departments
+
+Primary owning department
+
+owner_id
+
+FK → users
+
+Named individual — MUST NOT be TBC
+
+status
+
+ENUM (see 5.1)
+
+Not Started → In Draft → Under Review → Approved → Live → Deprecated
+
+vara_ref
+
+VARCHAR(100)
+
+Primary VARA rulebook reference
+
+regulatory_refs
+
+JSON[]
+
+Additional regulatory references
+
+sop_id
+
+FK → documents
+
+Linked Level 3 SOP
+
+target_date
+
+DATE
+
+Implementation target date — must be a real calendar date
+
+blocker_reason
+
+TEXT
+
+Auto-populated if owner_id is null or SOP missing
+
+notes
+
+TEXT
+
+Priority notes, go-live conditions
+
+
+
+3.2.2 RACI per Flow
+
+Each flow has a 5-column RACI record linking to user IDs or role IDs:
+
+
+responsible_ids: User[]  — executes the work (multiple permitted)
+
+
+accountable_id: User  — single named individual (MUST NOT be a department)
+
+
+consulted_ids: User[]  — consulted before decisions
+
+
+informed_ids: User[]  — notified of outcomes
+
+
+
+3.2.3 Dependency Mapping
+
+
+A flow can have prerequisite flows (e.g. F04 requires F02 and F03 to be Approved)
+
+
+System enforces: if prerequisite not met, dependent flow cannot progress to Approved
+
+
+Visual dependency graph available in flow detail view
+
+
+
+
+
+M03 — Document Management System (DMS)
+
+Enterprise-grade document lifecycle management for all 47 documents in the McCoin policy hierarchy (9 Board Policies, 15 Operational Policies, 15 SOPs, 8 Work Instructions) plus supporting documents such as evidence, audit files, and board approvals.
+
+
+
+3.3.1 Document Object Attributes
+
+Field
+
+Type
+
+Description
+
+doc_id
+
+VARCHAR(20)
+
+e.g. L1-AML, L3-F02, L4-GA
+
+level
+
+ENUM(1,2,3,4)
+
+Policy hierarchy level
+
+title
+
+VARCHAR(255)
+
+Full document title
+
+type
+
+ENUM
+
+Board Policy, Op Policy, SOP, Work Instruction, Evidence, Audit File, Board Approval
+
+version
+
+SEMVER
+
+e.g. 3.0 — incremented on each approval cycle
+
+status
+
+ENUM
+
+Draft, In Review, Approved, Superseded, Archived
+
+owner_id
+
+FK → users
+
+Drafter/maintainer
+
+approver_id
+
+FK → users
+
+Final approval authority
+
+classification
+
+ENUM
+
+Public, Internal, Confidential, Restricted, Board Only
+
+review_cycle_days
+
+INTEGER
+
+e.g. 365 for annual review — triggers reminder 30 days before
+
+next_review_date
+
+DATE
+
+Computed from approved_at + review_cycle_days
+
+vara_ref
+
+VARCHAR(100)
+
+Primary regulatory reference
+
+linked_flow_ids
+
+FK[] → flows
+
+Which flows this document governs
+
+file_url
+
+VARCHAR(500)
+
+AWS S3 pre-signed URL — PDF, DOCX, XLSX, PPTX, PNG, JPG, CSV
+
+requires_ack
+
+BOOLEAN
+
+If true: all in-scope users must digitally acknowledge
+
+
+
+3.3.2 Version Control
+
+
+Every save creates a new version record — no destructive overwrites
+
+
+Version history shows: version number, changed_by, changed_at, change_summary
+
+
+Previous approved versions remain accessible (read-only) — archived, not deleted
+
+
+Current approved version is always the single canonical reference
+
+
+
+3.3.3 Mandatory Acknowledgment
+
+When requires_ack = true and a new version is approved, the system:
+
+
+Identifies all users in the document&apos;s scope (by role and department)
+
+
+Creates acknowledgment tasks in each user&apos;s Personal Workspace
+
+
+Tracks acknowledgment_status: Pending / Acknowledged, with timestamp and user
+
+
+Sends overdue reminders at +3 days, +7 days, +14 days
+
+
+Reports acknowledgment completion rate to department head and MLRO
+
+
+
+
+
+M04 — Approval Engine
+
+Enterprise multi-step approval workflow supporting all governance decisions: document approvals, hire requests, budget requests, system access requests, policy exceptions, and contract approvals. This is one of the most complex and critical modules.
+
+
+
+3.4.1 Approval Chain Configuration
+
+
+Approval chains are configurable by Administrator and COO — not hardcoded
+
+
+Each chain defines: steps, required approver per step (by role or named user), SLA per step (hours), escalation rule if SLA breached
+
+
+Example — Board Policy Approval: Drafter (Owner) → MLRO → CEO → Board (requires majority)
+
+
+Example — Hire Request: Head of OPS → COO → CEO → Board (for VARA-controlled roles only)
+
+
+Example — System Access: Requesting Manager → CISO → MLRO (for compliance systems)
+
+
+
+3.4.2 Approval Actions
+
+
+Approve — moves to next step or marks Complete if final step
+
+
+Reject — terminates chain with required rejection note; notifies requester
+
+
+Request Changes — returns to previous step with annotated comments; chain restarts from that step
+
+
+Escalate — bypasses current approver, notifies their manager, auto-documented in audit trail
+
+
+Delegate — current approver assigns their step to another named user (logged with reason)
+
+
+
+3.4.3 SLA & Escalation
+
+
+Each approval step has a configurable SLA (default: 48 hours for standard, 24 hours for High priority)
+
+
+At SLA breach: in-app notification + email to approver
+
+
+At SLA + 24h: automatic escalation to approver&apos;s line manager; escalation logged
+
+
+At SLA + 48h: CEO and COO notified; item flagged in executive dashboard as OVERDUE
+
+
+
+3.4.4 Approval Record (Immutable)
+
+Every approval action is written as an immutable audit record containing: request_id, step_number, action (Approve/Reject/Escalate/Delegate), actor_id, timestamp, IP address, note, document_version_at_time_of_approval.
+
+
+
+
+
+M05 — RACI & Accountability Engine
+
+Central accountability registry ensuring every object in the platform has a named, confirmed Accountable owner. No object may progress beyond Draft without a named Accountable.
+
+
+
+3.5.1 RACI Rules (Enforced by System)
+
+
+Accountable (A): Exactly one named user per object. Cannot be a department or role — must be a real person. System blocks status progression if A = null or A = TBC.
+
+
+Responsible (R): One or more named users. Executes the work.
+
+
+Consulted (C): One or more users or roles. Two-way communication required before decisions.
+
+
+Informed (I): One or more users or roles. Notified of outcomes only.
+
+
+
+3.5.2 Segregation of Duties (SoD)
+
+
+Creator cannot be the Approver of the same object (enforced at DB constraint level)
+
+
+Internal Auditor role has read-only access to all objects — cannot create, edit, or approve
+
+
+Risk owner cannot self-close their own exception without a separate validator confirming
+
+
+MLRO approval is required for all AML-related documents — this cannot be delegated
+
+
+Only CEO + Board can approve Level 1 Board Policies — enforced by approval chain configuration
+
+
+
+
+
+M06 — Phase Tracker
+
+Tracks the 5-phase MOF implementation with 54 deliverables, dependency enforcement, and phase gate logic. This module is the operational heartbeat of the platform during the pre-go-live period.
+
+
+
+3.6.1 Phase Structure
+
+Phase
+
+Name
+
+Items
+
+Key Function Owners
+
+1
+
+Foundation
+
+8 items
+
+Management, HR, COO, Compliance
+
+2
+
+Operational Architecture Mapping
+
+12 items
+
+COO, Management, HR, CIO
+
+3
+
+Policies & Procedures
+
+12 items
+
+Compliance, COO, HR, CIO
+
+4
+
+Controls, KPI & Risk Monitoring
+
+12 items
+
+Management, COO, HR, Compliance
+
+5
+
+Continuous Improvement
+
+10 items
+
+HR, COO, Management, Compliance
+
+
+
+3.6.2 Phase Gate Logic
+
+
+Phase N cannot open until Phase N-1 is 100% complete (all deliverables marked Done and verified by the phase owner)
+
+
+System displays: &apos;Phase 2 is blocked. 3 Phase 1 deliverables remain incomplete. View blockers →&apos;
+
+
+Each deliverable has: id, title, description, tag (Management/HR/COO/CIO/Compliance), status (Pending/In Progress/Done/Verified), assigned_to, due_date, dependency_ids[]
+
+
+Phase completion is verified by the Phase Owner (not self-marked by task assignee)
+
+
+
+
+
+M07 — Control & Risk Register
+
+Maintains the full risk and control framework for McCoin. Directly aligned to VARA CRM Rulebook and internal 3 Lines of Defence model.
+
+
+
+3.7.1 Risk Register
+
+
+Risk attributes: risk_id, category (ML/TF/PF/Sanctions/Operational/Cyber/Reputational/Prudential), description, inherent_score, residual_score, impact (1-5), likelihood (1-5), owner_id, mitigation_strategy, linked_control_ids[], status (Open/Mitigated/Accepted/Escalated)
+
+
+Risk score = impact × likelihood (1-25 scale). Red ≥ 15, Amber 8-14, Green ≤ 7
+
+
+Risk heatmap visualization in CRO/MLRO dashboard
+
+
+Annual EWRA and Quarterly BRA reviews are scheduled tasks within this module
+
+
+
+3.7.2 Control Register
+
+
+Control attributes: control_id, name, type (Preventive/Detective/Corrective), mode (Automated/Manual), linked_risk_ids[], linked_flow_ids[], owner_id, testing_frequency, last_tested_at, effectiveness_score (0-100), evidence_ids[]
+
+
+Effectiveness scoring: Fully Effective (80-100), Partially Effective (50-79), Ineffective (<50)
+
+
+Testing schedule auto-creates tasks in the KPI & Control Testing module (M09)
+
+
+
+3.7.3 Exception Management
+
+
+When a control fails testing or an incident occurs, an Exception is raised
+
+
+Exception attributes: exception_id, control_id (FK), raised_by, raised_at, severity, root_cause, remediation_plan, remediation_owner_id, target_close_date, status (Open/In Remediation/Closed), validator_id
+
+
+Exception owner cannot self-close — requires separate validator to confirm remediation is complete
+
+
+All open exceptions surface in the MLRO, COO, and CEO dashboards
+
+
+
+
+
+M08 — Regulatory Cascade Engine
+
+When VARA or any other applicable regulation changes, this engine orchestrates the full 9-step McCoin cascade protocol — automatically creating tasks, assigning owners, and tracking completion through to audit evidence.
+
+
+
+3.8.1 The 9-Step Cascade Protocol
+
+Step
+
+Action
+
+System Behaviour
+
+1
+
+Layer 0 Detected
+
+Regulatory change logged: name, source, effective date, impact level
+
+2
+
+Impact Assessment (48h)
+
+System queries all linked policies, SOPs, controls, flows; generates impact report
+
+3
+
+Policy Draft
+
+Creates Draft update tasks for each impacted L1/L2 policy — assigns to owner
+
+4
+
+Board/CEO Approval
+
+Triggers approval chain for each updated policy; gates next steps on approval
+
+5
+
+SOPs Flagged
+
+Automatically flags all SOPs linked to approved updated policies as &apos;Review Required&apos;
+
+6
+
+SOPs Updated
+
+SOP update tasks assigned; each SOP update goes through its own approval chain
+
+7
+
+Staff Trained
+
+Training completion tasks assigned to all users within scope of changed SOPs
+
+8
+
+Controls Tested
+
+Re-testing tasks triggered for controls linked to updated flows
+
+9
+
+Audit Closed
+
+Cascade event closed when all tasks Done and evidence attached; audit record sealed
+
+
+
+3.8.2 Cascade Event Object
+
+
+cascade_id, regulation_name, source (VARA/Federal Law/FATF/Other), effective_date, impact_level (High/Medium/Low), description, affected_policy_ids[], affected_sop_ids[], affected_control_ids[], affected_flow_ids[], current_step (1-9), status (Active/Closed), created_at, closed_at, evidence_ids[]
+
+
+
+
+
+
+
+M09 — KPI & Control Testing
+
+Manages the scheduled testing of all controls and maintenance of the KPI framework across all 5 departments and the 15 critical flows.
+
+
+
+3.9.1 KPI Framework
+
+
+KPI object: kpi_id, name, department, linked_flow_ids[], linked_control_ids[], measurement_type (%, count, ratio, time), frequency (daily/weekly/monthly/quarterly), green_threshold, amber_threshold, red_threshold, current_value, last_measured_at, owner_id, data_source
+
+
+Department KPIs: Operational (SLA adherence, error rates, turnaround times), HR (training completion %, time-to-fill, attrition, hire-by adherence), Compliance (alert resolution time, STR filing latency, control test completion), Financial (capital adequacy ratio, cost per trade, revenue per product), CX (NPS, complaint rate, resolution vs SLA)
+
+
+KPI values are manually entered (v1.0) — with API-based auto-population planned for v2.0
+
+
+
+3.9.2 Control Testing Schedule
+
+
+Each control in M07 has a testing_frequency — system auto-creates test tasks on schedule
+
+
+Test task: assigned_to, due_date, test_method, result (Pass/Fail/Partial), evidence_ids[], effectiveness_score, notes
+
+
+Failed tests automatically raise an Exception in M07
+
+
+
+
+
+M10 — Incident & Escalation Manager
+
+3.10.1 Incident Categories
+
+
+Operational — SLA breach, process failure, system downtime
+
+
+AML/Compliance — suspicious activity, alert threshold breach, control failure
+
+
+Cybersecurity — data breach, unauthorised access, system intrusion (links to F13)
+
+
+Customer-Impact — complaint escalation, account freeze, withdrawal block
+
+
+Regulatory — VARA notification required, MLRO filing triggered
+
+
+
+3.10.2 Incident Lifecycle
+
+
+Statuses: Reported → Under Investigation → Escalated → Remediated → Closed → Post-Incident Review
+
+
+Severity: P1 (Critical — VARA notification may be required), P2 (High), P3 (Medium), P4 (Low)
+
+
+P1 incidents: auto-notify CEO, COO, MLRO/CISO (as relevant) within 15 minutes
+
+
+VARA notification requirement is flagged by MLRO — tracked with submission evidence
+
+
+Post-incident review creates a Lessons Learned entry in the COO&apos;s Process Improvement Register
+
+
+
+
+
+M11 — Audit Trail & Evidence Centre
+
+Every action performed in the platform is permanently logged. The audit trail is immutable — records cannot be edited or deleted by any user including administrators. This is the platform&apos;s core differentiator for regulatory inspections.
+
+
+
+3.11.1 Audit Log Schema
+
+
+log_id (UUID), timestamp (UTC), user_id, user_role, action_type (CREATE/UPDATE/DELETE/APPROVE/REJECT/LOGIN/EXPORT), object_type, object_id, before_state (JSON), after_state (JSON), ip_address, user_agent, session_id, notes
+
+
+Log records are write-only at the database level — UPDATE and DELETE are disabled on the audit_logs table via DB role permissions
+
+
+
+3.11.2 Evidence Centre
+
+
+Evidence files can be attached to: flows, documents, approvals, controls, exceptions, cascade events, incidents, audit findings
+
+
+Supported formats: PDF, DOCX, XLSX, PPTX, PNG, JPG, CSV — stored in AWS S3 with versioned keys
+
+
+Evidence record: evidence_id, file_url, file_name, uploaded_by, uploaded_at, linked_object_type, linked_object_id, description, classification
+
+
+Audit Pack Generator: on request, system compiles all evidence for a specified scope (e.g. &apos;Phase 1 completion pack&apos; or &apos;VARA annual review evidence&apos;) into a single downloadable ZIP
+
+
+
+
+
+M12 — Role-Specific Dashboards
+
+Each senior role has a dedicated dashboard view that surfaces only operationally relevant intelligence. Dashboards are read from real-time data — not cached summaries.
+
+
+
+3.12.1 Dashboard Requirements per Role
+
+Role
+
+Dashboard Key Components
+
+CEO
+
+Phase gate progress, critical blockers count, pending approval queue (items requiring CEO action), Board reporting calendar, VARA readiness score, capital status
+
+COO
+
+15-flow operational health bars, vendor status, SLA readiness, dept-level KPI summary, Phase 2 deliverable progress, Process Improvement Register
+
+MLRO / CCO
+
+Open alerts (Chainalysis KYT, Sumsub), STR filing status, AML/CFT policy review status, F02/F07/F09/F10/F11 flow status, open exceptions linked to compliance controls
+
+CISO
+
+System access matrix status, open cyber incidents, BCP/DR readiness, InfoSec policy status, access rights reviews overdue, platform security posture
+
+CFO
+
+Capital adequacy ratio vs VARA minimum, revenue/cost KPIs, financial policy status, F06/F14 flow status, budget vs headcount plan
+
+HR
+
+VARA-critical vacancy countdown, hiring pipeline, training completion by department, Phase 2+3 HR deliverables, succession planning status
+
+Product
+
+Integration status (Sumsub, Chainalysis, Hex Trust, Zand), F04/F05 flow build status, go-live technical checklist, system dependency map
+
+Board
+
+Read-only: overall VARA readiness %, open high-risk items, pending Board-level approvals, quarterly reporting pack (auto-generated), capital status
+
+Auditor
+
+Read-only: full audit trail search, evidence export, control effectiveness scores, exception register, cascade event log
+
+
+
+3.12.2 Personal Workspace (All Users)
+
+Every authenticated user sees a Personal Workspace on login showing:
+
+
+My Tasks — tasks assigned to me, sorted by due date, with overdue indicator
+
+
+Pending Approvals — approvals awaiting my action, with SLA countdown
+
+
+Documents Requiring Acknowledgment — outstanding acknowledgment tasks
+
+
+My Escalations — items I have escalated, with current status
+
+
+Recent Activity — last 10 actions I performed in the platform
+
+
+
+
+4. Access Control Architecture
+
+The platform implements a combined RBAC + ABAC model. Role-Based Access Control defines what actions each role can perform. Attribute-Based Access Control applies additional conditions based on object attributes (classification, department, regulatory sensitivity).
+
+
+
+
+
+4.1 User Roles
+
+Role
+
+Scope
+
+Key Permissions
+
+super_admin
+
+Platform-wide
+
+Full access including user management, role assignment, framework configuration
+
+board
+
+Read-only + approve
+
+View all; approve Board-level items only; receive automated quarterly report
+
+ceo
+
+All modules, approve
+
+Full read; approve all except Board-level; view all dashboards; cannot edit audit logs
+
+coo
+
+Operations, approve
+
+Full read on operational modules; approve operational items; edit flows and SOPs
+
+mlro
+
+Compliance, AML
+
+Full read; sole approver for AML/CFT documents and STR-related items; access to all AML evidence
+
+cco
+
+Compliance
+
+Full compliance module access; approve L2 compliance policies; manage exception register
+
+ciso
+
+Security, IT
+
+Full InfoSec module access; approve RBAC changes; manage cyber incidents; access provisioning
+
+cfo
+
+Finance
+
+Full finance module access; approve financial documents and capital reports
+
+hr_manager
+
+HR
+
+Manage HR deliverables, hiring pipeline, training tracker; no access to AML/compliance investigations
+
+product_manager
+
+Product/Tech
+
+Flow build status, integration tracking, go-live checklist; no access to Board documents
+
+compliance_ops
+
+Compliance Ops
+
+Execute compliance SOPs; manage alerts; submit STR drafts to MLRO; read-only on policies
+
+analyst
+
+Limited read
+
+Read-only access to non-classified objects in assigned department
+
+internal_auditor
+
+Read-only all
+
+Cannot create, edit, or approve. Can export evidence, search audit trail, generate audit packs
+
+vendor
+
+Restricted read
+
+Read-only access to specific shared documents only (e.g. SLA reports) — no internal data
+
+
+
+
+
+4.2 Document Classification Matrix
+
+Classification
+
+Who Can Access
+
+Board Only
+
+board, ceo, super_admin
+
+Restricted
+
+board, ceo, coo, mlro, cco, ciso, cfo + named individuals explicitly granted
+
+Confidential
+
+All senior roles (excluding analyst, vendor); must be in same department or explicitly granted
+
+Internal
+
+All authenticated users (excluding vendor and external)
+
+Public
+
+All users including vendors; safe for external sharing
+
+
+
+
+
+4.3 Segregation of Duties (SoD) Rules
+
+The following constraints are enforced at the database and application level — not just UI-level restrictions:
+
+
+A user cannot be both the creator and approver of the same document, approval request, or exception
+
+
+MLRO approval cannot be delegated for AML/CFT documents, STR drafts, or compliance exceptions
+
+
+Internal Auditor cannot write to any table except the audit_trail (read-only app access)
+
+
+Risk owners cannot self-close exceptions — validator_id must be a different user from owner_id
+
+
+Board-level document approval requires quorum (configurable — default: majority of Board members)
+
+
+
+
+
+4.4 Security Requirements
+
+
+MFA: Mandatory for all users — TOTP or hardware key
+
+
+SSO: SAML 2.0 / OIDC compatible for corporate identity provider integration
+
+
+Session timeout: 30 minutes idle (configurable per role — Board: 15 minutes)
+
+
+IP allow-listing: available per user or role
+
+
+Device fingerprinting: new device triggers email alert + requires MFA re-verification
+
+
+Login anomaly detection: unusual location, unusual time, or failed attempts trigger lockout and alert
+
+
+All data in transit: TLS 1.3 minimum
+
+
+All data at rest: AES-256 encryption (AWS S3 + RDS)
+
+
+
+
+5. Data Model & Status Lifecycle
+
+
+
+5.1 Universal Status Lifecycle
+
+All primary objects in the platform follow one of three status lifecycles depending on type:
+
+
+
+
+5.1.1 Operational Objects (Flows, Controls, KPIs)
+
+Not Started → In Draft → Under Review → Approved → Live → Deprecated
+
+
+
+
+5.1.2 Document Objects (Policies, SOPs, Work Instructions)
+
+Draft → In Review → Changes Requested → Approved → Superseded → Archived
+
+
+
+
+5.1.3 Approval Requests
+
+Draft → Submitted → Under Review → [Approved | Rejected | Changes Requested] → [Resubmitted]
+
+
+
+
+5.1.4 Cascade Events
+
+Detected → Impact Assessed → Policy Draft → Board Approved → SOPs Flagged → SOPs Updated → Staff Trained → Controls Tested → Closed
+
+
+
+
+5.1.5 Incidents
+
+Reported → Under Investigation → [Escalated] → Remediated → Closed → Post-Incident Review
+
+
+
+
+
+5.2 Core Database Tables (PostgreSQL)
+
+Table
+
+Key Columns & Notes
+
+users
+
+id, email, name, role, department_id, status, mfa_enabled, last_login_at, created_at
+
+departments
+
+id, name, head_user_id, parent_department_id
+
+flows
+
+id, name, description, tier, criticality, status, owner_id, department_id, vara_ref, sop_id, target_date, created_at, updated_at
+
+flow_raci
+
+flow_id, responsible_ids[], accountable_id, consulted_ids[], informed_ids[]
+
+flow_dependencies
+
+flow_id, prerequisite_flow_id — composite PK; system checks before status advance
+
+documents
+
+id, title, level, type, version, status, owner_id, approver_id, classification, review_cycle_days, next_review_date, vara_ref, file_url, requires_ack, created_at, updated_at
+
+document_versions
+
+id, document_id, version, file_url, changed_by, changed_at, change_summary, is_current
+
+document_acks
+
+id, document_id, document_version_id, user_id, status (Pending/Acknowledged), acknowledged_at
+
+approval_chains
+
+id, name, type, steps (JSON: [{step_number, approver_role_or_user_id, sla_hours, escalation_rule}])
+
+approval_requests
+
+id, chain_id, type, title, description, requester_id, priority, status, current_step, linked_object_type, linked_object_id, created_at
+
+approval_actions
+
+id, request_id, step_number, action, actor_id, timestamp, ip_address, note — IMMUTABLE (no UPDATE/DELETE)
+
+risks
+
+id, category, description, inherent_score, residual_score, impact, likelihood, owner_id, status, linked_control_ids[], linked_flow_ids[]
+
+controls
+
+id, name, type, mode, owner_id, testing_frequency, last_tested_at, effectiveness_score, linked_risk_ids[], linked_flow_ids[]
+
+exceptions
+
+id, control_id, raised_by, severity, root_cause, remediation_plan, remediation_owner_id, target_close_date, status, validator_id, closed_at
+
+kpis
+
+id, name, department_id, measurement_type, frequency, green_threshold, amber_threshold, red_threshold, current_value, last_measured_at, owner_id
+
+phase_deliverables
+
+id, phase_number (1-5), title, description, tag (Management/HR/COO/CIO/Compliance), status, assigned_to, due_date, dependency_ids[], verified_by, verified_at
+
+cascade_events
+
+id, regulation_name, source, effective_date, impact_level, current_step (1-9), status, affected_policy_ids[], affected_sop_ids[], affected_control_ids[], affected_flow_ids[], created_at, closed_at
+
+incidents
+
+id, category, severity, title, description, reported_by, reported_at, status, vara_notification_required, vara_notification_sent_at, linked_flow_id, closed_at
+
+evidence
+
+id, file_url, file_name, uploaded_by, uploaded_at, linked_object_type, linked_object_id, description, classification
+
+audit_logs
+
+id (UUID), timestamp, user_id, role, action_type, object_type, object_id, before_state (JSONB), after_state (JSONB), ip_address, session_id — INSERT ONLY
+
+notifications
+
+id, user_id, type, title, body, linked_object_type, linked_object_id, is_read, sent_at, read_at
+
+object_relationships
+
+source_type, source_id, target_type, target_id, relationship_type (GOVERNS/IMPLEMENTS/LINKED_TO/BLOCKS), created_at, created_by
+
+
+
+
+6. API Specification
+
+RESTful API. All endpoints require Bearer token authentication (JWT). All requests and responses are JSON. All timestamps are ISO 8601 UTC. All write operations produce an audit_log entry.
+
+
+
+
+
+6.1 Authentication
+
+
+POST /auth/login — returns JWT access token (15 min) + refresh token (7 days)
+
+
+POST /auth/refresh — exchange refresh token for new access token
+
+
+POST /auth/mfa/verify — verify TOTP code; returns MFA-authenticated session token
+
+
+POST /auth/logout — invalidates refresh token server-side
+
+
+
+
+
+6.2 Core Resource Endpoints
+
+Flows
+
+
+GET /api/v1/flows — list all flows; query params: ?tier=1&status=Approved&department_id=X&search=Q
+
+
+GET /api/v1/flows/:id — single flow detail including RACI, dependencies, linked SOP, linked controls
+
+
+POST /api/v1/flows — create flow (admin/coo only)
+
+
+PATCH /api/v1/flows/:id — update flow fields (status, owner, target_date, etc.)
+
+
+GET /api/v1/flows/:id/raci — get RACI record for flow
+
+
+PUT /api/v1/flows/:id/raci — replace RACI (validates: accountable_id must be a real user, not null)
+
+
+GET /api/v1/flows/:id/dependencies — get prerequisite flows
+
+
+GET /api/v1/flows/:id/audit — get audit log for this flow
+
+
+
+Documents
+
+
+GET /api/v1/documents — list; query params: ?level=1&status=Approved&classification=Board+Only&search=Q
+
+
+GET /api/v1/documents/:id — detail including current version, version history, linked flows
+
+
+POST /api/v1/documents — create document stub (owner_id and level required)
+
+
+PATCH /api/v1/documents/:id — update metadata (not file — use /upload)
+
+
+POST /api/v1/documents/:id/upload — upload file; creates new version record; triggers review cycle
+
+
+GET /api/v1/documents/:id/versions — version history
+
+
+GET /api/v1/documents/:id/versions/:version — download specific version (pre-signed S3 URL)
+
+
+POST /api/v1/documents/:id/acknowledge — record user acknowledgment
+
+
+GET /api/v1/documents/:id/acknowledgments — get acknowledgment status for all in-scope users
+
+
+
+Approvals
+
+
+GET /api/v1/approvals — list; query params: ?status=Under+Review&type=Document+Approval&assigned_to_me=true
+
+
+POST /api/v1/approvals — submit new approval request
+
+
+PATCH /api/v1/approvals/:id — advance chain (body: { action: &apos;Approve&apos;|&apos;Reject&apos;|&apos;RequestChanges&apos;|&apos;Escalate&apos;|&apos;Delegate&apos;, note, delegate_to_user_id? })
+
+
+GET /api/v1/approvals/:id/history — full action history
+
+
+
+Phase Tracker
+
+
+GET /api/v1/phases — all 5 phases with aggregate completion stats
+
+
+GET /api/v1/phases/:n/deliverables — deliverables for phase N; query: ?tag=HR
+
+
+PATCH /api/v1/phases/:n/deliverables/:id — update status, assigned_to, due_date
+
+
+POST /api/v1/phases/:n/deliverables/:id/verify — phase owner marks deliverable as Verified
+
+
+
+Cascade Events
+
+
+GET /api/v1/cascade — list all cascade events
+
+
+POST /api/v1/cascade — create new cascade event (triggers automatic impact assessment)
+
+
+PATCH /api/v1/cascade/:id/advance — advance to next step (validates all tasks for current step are complete)
+
+
+GET /api/v1/cascade/:id/tasks — all tasks generated for this cascade event
+
+
+
+Dashboard
+
+
+GET /api/v1/dashboard/executive — CEO-level metrics: phase %, blocker count, pending approvals, VARA readiness score
+
+
+GET /api/v1/dashboard/operations — COO metrics: flow health, vendor status, SLA readiness
+
+
+GET /api/v1/dashboard/hr — HR metrics: vacancies, hire-by status, training completion
+
+
+GET /api/v1/dashboard/security — CISO metrics: system access status, cyber incidents, InfoSec policy status
+
+
+GET /api/v1/dashboard/personal — current user&apos;s tasks, pending approvals, acknowledgments
+
+
+
+Search
+
+
+GET /api/v1/search?q=MLRO&types=flows,documents,risks,controls — universal search across all object types
+
+
+
+
+
+6.3 API Standards
+
+
+Versioning: /api/v1/ prefix — breaking changes increment to v2
+
+
+Pagination: cursor-based — ?after=<cursor>&limit=50 — returns next_cursor in response
+
+
+Error format: { error: { code: &apos;INSUFFICIENT_PERMISSIONS&apos;, message: &apos;...&apos;, field: &apos;...&apos; } }
+
+
+Rate limiting: 1000 req/min per authenticated user; 100 req/min for unauthenticated
+
+
+All write endpoints return the created/updated object in the response
+
+
+Soft deletes only — no hard deletes in the database; objects are archived with archived_at and archived_by
+
+
+
+
+7. Frontend Engineering Requirements
+
+
+
+7.1 Technology Stack
+
+
+Framework: Next.js 14+ (App Router) with TypeScript (strict mode)
+
+
+Styling: Tailwind CSS with a defined design token system — no inline styles in components
+
+
+Component library: shadcn/ui as base — customised to McCoin design language
+
+
+State management: React Query (TanStack Query) for server state; Zustand for client-side UI state
+
+
+Forms: React Hook Form + Zod for validation
+
+
+Charts & visualisations: Recharts for KPI charts, react-flow for dependency graphs
+
+
+Rich text: TipTap editor for document descriptions and comments
+
+
+File handling: react-dropzone for evidence uploads
+
+
+Dates: date-fns for all date operations — no moment.js
+
+
+Testing: Vitest + React Testing Library; Playwright for E2E
+
+
+
+
+
+7.2 Design System
+
+7.2.1 Colour Tokens (CSS Custom Properties)
+
+Token
+
+Value
+
+Usage
+
+--nav
+
+#0D1117
+
+Sidebar background
+
+--gold
+
+#D4A017
+
+Brand accent, logo background, CTA buttons
+
+--bg
+
+#F1F5F9
+
+Main content area background
+
+--card
+
+#FFFFFF
+
+Card backgrounds, modal backgrounds
+
+--border
+
+#E2E8F0
+
+All borders, dividers
+
+--text
+
+#0F172A
+
+Primary body text
+
+--text-2
+
+#475569
+
+Secondary / supporting text
+
+--text-3
+
+#94A3B8
+
+Placeholder text, metadata labels
+
+--role-ceo
+
+#1E40AF
+
+CEO view accent, CEO role badges
+
+--role-coo
+
+#0F766E
+
+COO view accent
+
+--role-hr
+
+#6D28D9
+
+HR view accent
+
+--role-cio
+
+#4338CA
+
+CIO/CISO view accent
+
+--role-product
+
+#C2410C
+
+Product view accent
+
+--status-red
+
+#B91C1C
+
+Not Started, Rejected, Vacant, Critical
+
+--status-amber
+
+#B45309
+
+In Draft, Submitted, Changes Requested, Warning
+
+--status-blue
+
+#1D4ED8
+
+Under Review, In Progress
+
+--status-green
+
+#166534
+
+Approved, Live, Done, Active
+
+--status-purple
+
+#6D28D9
+
+Phase 3 Deliverable, deferred status
+
+
+
+7.2.2 Layout Architecture
+
+
+Root layout: fixed dark sidebar (216px) + header (56px) + scrollable content area
+
+
+Sidebar: navigation items grouped into sections (Overview / Functions / Framework / Governance); role-coloured active states per function view
+
+
+Header: page title, subtitle, universal search input, notification bell with unread count, print button
+
+
+Content area: padding 18px 22px; custom scrollbar; no horizontal scroll
+
+
+Responsive: sidebar collapses to icon-only on <1024px; bottom navigation on mobile <768px
+
+
+
+7.2.3 Component Standards
+
+
+StatCard: 4 variants by colour top-strip (navy, green, amber, red, blue, role-specific); props: label, value, subtext, tag
+
+
+Badge/Status pill: pill shape, dot indicator, colour-mapped to status enum — never use raw colour strings in components
+
+
+RoleBadge: small pill for function tags (Management/HR/COO/CIO/Compliance/Product)
+
+
+Deliverable checkbox: custom animated checkbox with green fill on complete; supports optimistic updates
+
+
+Table: dark thead (#1E293B white text), light hover (#F8FAFF), expandable rows, sticky header
+
+
+Card: rounded-xl border border-border shadow-sm; role cards have 3px coloured top strip
+
+
+ApprovalCard: coloured left border by priority (red=High, amber=Medium, green=Low); step indicators
+
+
+Modal: backdrop blur, centered, max-width 500px, closes on backdrop click and Escape key
+
+
+Empty state: icon + heading + subtext + optional CTA — never a blank region
+
+
+
+7.2.4 UX Principles (Enforced in Code Review)
+
+
+Every screen has ONE primary action — never two competing CTAs
+
+
+Every table row and card must show current status — never require user to open detail to see status
+
+
+Warnings and blockers appear inline — not in a separate &apos;alerts&apos; page
+
+
+Progressive disclosure: summary → detail → edit. Never show edit controls by default
+
+
+Actionable language only. Not &apos;Policies: 45&apos;. Use &apos;Critical policies blocking go-live: 3&apos;
+
+
+Loading states: skeleton loaders — not spinners — for all data-fetching states
+
+
+Optimistic updates for checkbox/status changes; rollback on error with toast
+
+
+All destructive actions require confirmation modal — no accidental deletes
+
+
+
+
+
+7.3 Key Page Specifications
+
+7.3.1 Navigation Routing
+
+Route
+
+Page / Component
+
+/
+
+Dashboard — executive overview, phase progress, priority actions, flow status
+
+/functions/ceo
+
+CEO Dashboard — gate checklist, approval queue, Board calendar
+
+/functions/coo
+
+COO Dashboard — flow health, vendor status, SLA readiness, Phase 2 deliverables
+
+/functions/hr
+
+HR Dashboard — hiring pipeline, succession, Phase 2+3 HR deliverables
+
+/functions/cio
+
+CIO Dashboard — tech stack, security posture, access matrix, BCP status
+
+/functions/product
+
+Product Dashboard — integrations, flow build, go-live checklist
+
+/flows
+
+Flow Inventory — filterable table, expandable rows, inline status update
+
+/flows/:id
+
+Flow Detail — full attributes, RACI, dependencies, linked SOP/controls, audit trail
+
+/documents
+
+Document Register — 4-level hierarchy, status filter, inline edit
+
+/documents/:id
+
+Document Detail — version history, acknowledgment tracker, linked flows, approval chain
+
+/raci
+
+RACI Matrix — 15×5 grid, read-only view, legend, key accountable owners panel
+
+/phases
+
+Phase Tracker — role filter tabs, phase cards with accordion, progress summary cards
+
+/approvals
+
+Approvals — filter tabs (All/Pending/Approved/Rejected), request form, approval cards with action buttons
+
+/approvals/:id
+
+Approval Detail — full audit trail, all actions, current step, SLA countdown
+
+/risks
+
+Risk Register — risk heatmap, register table, exception list
+
+/controls
+
+Control Register — control table, testing schedule, effectiveness scores
+
+/cascade
+
+Cascade Events — 9-step protocol visualiser, active events with step tracker
+
+/incidents
+
+Incident Register — category filter, severity filter, VARA notification status
+
+/audit
+
+Audit Trail — immutable log, full-text search, filter by user/action/object, export
+
+/settings/users
+
+User Management — invite, role assignment, MFA status, last login (admin only)
+
+/workspace
+
+Personal Workspace — my tasks, pending approvals, acknowledgments, recent activity
+
+
+
+
+8. Backend Engineering Requirements
+
+
+
+8.1 Technology Stack
+
+
+Runtime: Node.js 20 LTS with TypeScript (strict mode)
+
+
+Framework: NestJS — modular, testable, OpenAPI-compatible
+
+
+Database: PostgreSQL 16 (AWS RDS with Multi-AZ for HA) — primary store
+
+
+Cache: Redis (AWS ElastiCache) — session store, notification queue, rate limiting
+
+
+File storage: AWS S3 — versioned bucket; pre-signed URLs for all file access (never direct public URLs)
+
+
+Authentication: JWT (access + refresh tokens); TOTP for MFA (speakeasy or otplib)
+
+
+Search: PostgreSQL full-text search (v1.0) — plan migration to Elasticsearch (v2.0)
+
+
+Queue: BullMQ (Redis-backed) — for notifications, audit log writing, cascade task generation, SLA timers
+
+
+API documentation: Swagger/OpenAPI auto-generated via NestJS decorators
+
+
+Email: AWS SES for transactional emails (approval SLA, overdue reminders, acknowledgment requests)
+
+
+
+
+
+8.2 Architecture Principles
+
+
+Modular monolith (v1.0) — one deployable unit per environment; module boundaries defined for future microservice extraction
+
+
+Each NestJS module maps 1:1 to a platform module (FlowsModule, DocumentsModule, ApprovalsModule, etc.)
+
+
+Repository pattern: database access only through repository classes — no raw SQL in service or controller layers
+
+
+Service layer contains all business logic — controllers are thin HTTP adapters only
+
+
+All business rule violations return structured errors — never raw database errors to the client
+
+
+
+
+
+8.3 Critical Backend Implementations
+
+8.3.1 Audit Logging
+
+Every service method that mutates state must emit an audit event. Implementation:
+
+
+AuditLogService.log() is called after every successful write operation
+
+
+Audit log table has no UPDATE or DELETE grants at the PostgreSQL role level
+
+
+Audit events are written synchronously to the database within the same transaction as the mutation — NOT asynchronously via queue (to guarantee consistency)
+
+
+Sensitive field values (passwords, tokens) are never logged — redacted before storage
+
+
+
+8.3.2 Approval Engine
+
+
+Approval chains are stored as JSON config — system is data-driven, not code-driven
+
+
+When a request advances, the engine validates: does the current user hold the required role for this step? If not: 403
+
+
+SLA timers are scheduled via BullMQ with the job&apos;s delay set to the step SLA in milliseconds
+
+
+SLA breach triggers: notification to approver → if +24h: escalation job → if +48h: executive notification job
+
+
+Delegation creates a new approval action record (action: &apos;Delegate&apos;, actor_id: delegator, note: delegate_to), then re-assigns the pending step to the delegate_user_id
+
+
+
+8.3.3 Cascade Event Automation
+
+
+On POST /cascade, the system runs an impact assessment query: find all documents where vara_ref matches or is linked to the affected regulation; find all flows linked to those documents; find all controls linked to those flows
+
+
+System auto-creates update tasks for each impacted document and assigns to the document&apos;s owner_id
+
+
+Step gate validation: advancing to step N requires all tasks from step N-1 to be in status &apos;Done&apos; — enforced in CascadeService.advanceStep()
+
+
+
+8.3.4 Phase Gate Enforcement
+
+
+Phase gate check is a DB query: SELECT COUNT(*) FROM phase_deliverables WHERE phase_number = N-1 AND status != &apos;Verified&apos;
+
+
+If count > 0: advancing to phase N returns a 409 Conflict with the list of incomplete deliverables
+
+
+Phase gate check runs on every PATCH to a phase deliverable — the response includes the phase readiness status
+
+
+
+8.3.5 Document Review Cycle
+
+
+A scheduled job runs daily at 06:00 UTC: find all documents where next_review_date <= NOW() + 30 days
+
+
+For each: create a Review Required task assigned to the document&apos;s owner_id; send email notification
+
+
+At next_review_date: send escalation notification if review not started
+
+
+At next_review_date + 30 days: escalate to approver_id and COO
+
+
+
+
+
+8.4 Security Implementation
+
+
+JWT secret: RS256 asymmetric signing — never HS256 with a shared secret
+
+
+Refresh tokens: stored server-side in Redis with user_id, device_fingerprint, issued_at, last_used_at; rotating on each use
+
+
+MFA: TOTP seed generated server-side; stored encrypted (AES-256) in database; never exposed after initial setup
+
+
+RBAC middleware: NestJS @Roles() decorator + RolesGuard applied at controller level; ABAC rules applied in service layer
+
+
+SoD checks: implemented as database constraints (unique partial indexes) + service layer validation
+
+
+Input sanitisation: class-validator DTOs on every endpoint; strip unknown fields; validate enum values
+
+
+SQL injection: prevented by TypeORM parameterised queries — no string concatenation in queries
+
+
+File upload validation: MIME type checked server-side (not just extension); max file size: 50MB; virus scanning via AWS Lambda + ClamAV on S3 trigger
+
+
+
+
+
+8.5 Infrastructure
+
+Component
+
+Specification
+
+Cloud
+
+AWS (primary region: me-south-1 Bahrain for data residency — UAE compliance)
+
+Compute (v1.0)
+
+AWS EC2 (t3.medium minimum) or ECS Fargate with auto-scaling
+
+Database
+
+AWS RDS PostgreSQL 16 — Multi-AZ; automated daily snapshots; 30-day retention
+
+Cache
+
+AWS ElastiCache Redis 7 — cluster mode; in-transit + at-rest encryption
+
+File storage
+
+AWS S3 — versioned; server-side encryption (SSE-S3); lifecycle rules for archival
+
+CDN
+
+CloudFront for static Next.js assets; S3 files accessed via pre-signed URLs only
+
+Logging
+
+AWS CloudWatch for application logs; separate log group for audit trail with no-delete policy
+
+Monitoring
+
+AWS CloudWatch alarms; Sentry for error tracking; Uptime Robot for availability
+
+CI/CD
+
+GitHub Actions — lint → test → build → deploy to staging; manual promotion to production
+
+Environments
+
+development (local) → staging (AWS) → production (AWS); environment parity enforced
+
+Backup
+
+RDS automated backups daily; S3 cross-region replication to eu-west-1 (Dublin); tested quarterly
+
+
+
+
+9. Non-Functional Requirements
+
+
+
+9.1 Performance
+
+
+Dashboard and list pages: Time to Interactive < 2 seconds on a standard office connection (50 Mbps)
+
+
+API response times: P50 < 200ms, P95 < 500ms, P99 < 1s for all endpoints
+
+
+File uploads: progress indicator shown for files > 1MB; background processing for virus scan
+
+
+Audit trail queries: paginated; full-text search must return within 1s for up to 1 million log records
+
+
+Table rendering: virtual scrolling for lists > 100 items
+
+
+
+
+
+9.2 Reliability
+
+
+Platform availability target: 99.5% uptime (excluding scheduled maintenance windows)
+
+
+Scheduled maintenance windows: Fridays 02:00–04:00 UTC — communicated 48 hours in advance
+
+
+RDS Multi-AZ failover: < 60 seconds automatic failover
+
+
+All background jobs (BullMQ): must include retry logic with exponential backoff (max 3 retries)
+
+
+Dead-letter queue for all failed jobs — alerts to engineering on DLQ growth
+
+
+
+
+
+9.3 Scalability
+
+
+v1.0 design supports up to 50 concurrent users and 10,000 objects per type
+
+
+Database indexes required on: all foreign keys, status columns, created_at, user_id, department_id
+
+
+Connection pooling: PgBouncer or TypeORM pool — max 20 connections to RDS
+
+
+Redis cache: frequently-read, slowly-changing data (flow list, document list, role permissions) — TTL 5 minutes with cache invalidation on write
+
+
+
+
+
+9.4 Compliance & Data Retention
+
+
+All audit log records: minimum 8-year retention (aligned to VARA record-keeping requirements)
+
+
+Document versions: retained indefinitely — no purge allowed on approved document versions
+
+
+User data: PDPL-compliant data handling; right to access request supported via admin export
+
+
+Encryption: all data at rest (AES-256) and in transit (TLS 1.3)
+
+
+Data residency: production database in AWS me-south-1 (Bahrain); backup in eu-west-1 (Dublin)
+
+
+
+
+
+9.5 Audit Readiness
+
+
+VARA inspector access: read-only Inspector account with configurable scope and time-limited access
+
+
+Audit Pack Generator: one-click export of all evidence, approvals, and audit trail records for a specified scope and date range
+
+
+All exports are watermarked: &apos;McCoin Virtual Assets L.L.C. — CONFIDENTIAL — Exported [date] by [user]&apos;
+
+
+Export log: every export action is itself logged in the audit trail
+
+
+
+
+10. Implementation Phasing
+
+The platform is built in three engineering phases, aligned to McCoin&apos;s MOF operational phases. Engineering prioritises modules that unblock VARA go-live first.
+
+
+
+Phase
+
+Modules
+
+Target Delivery
+
+Key Outcome
+
+E1 — Foundation
+
+M01, M02, M05, M06, M12 (basic)
+
+Week 4 from kick-off
+
+Flow register, RACI, Phase Tracker, Role Dashboards live — replaces current HTML MVP
+
+E2 — Governance
+
+M03, M04, M11, Auth, RBAC
+
+Week 8 from kick-off
+
+DMS, Approval Engine, Audit Trail, and full access control live — VARA audit-ready
+
+E3 — Intelligence
+
+M07, M08, M09, M10, M12 (full)
+
+Week 14 from kick-off
+
+Risk register, Cascade Engine, KPI framework, Incident Manager, and full dashboards live
+
+
+
+
+
+10.1 E1 Acceptance Criteria (Minimum for McCoin MOF Phase 1 completion)
+
+
+All 15 flows exist in the system with named owners (no TBC), RACI assigned, and status set
+
+
+All 54 phase deliverables exist with correct tags, descriptions, and assigned owners
+
+
+Phase gate logic enforces Phase 1 completion before Phase 2 opens
+
+
+CEO, COO, HR, CIO, and Product dashboard views render accurate real-time data
+
+
+All 5 senior roles can log in with MFA and see role-appropriate views only
+
+
+Universal search returns results across flows and documents
+
+
+
+
+
+10.2 E2 Acceptance Criteria (Minimum for VARA audit readiness)
+
+
+All 47 documents exist in the Document Register with correct level, owner, and classification
+
+
+A Board Policy approval chain can be initiated, reviewed at each step, and approved with a full audit trail
+
+
+Document version history is complete — previous versions accessible without overwriting
+
+
+Every action by every user is captured in the immutable audit trail
+
+
+Mandatory acknowledgment flow works end-to-end for a published SOP
+
+
+Document review reminders trigger correctly at 30-day pre-expiry
+
+
+
+
+
+10.3 Definition of Done (All Tickets)
+
+
+Feature implemented and passing unit tests (>80% coverage for service layer)
+
+
+Audit log entry produced for all write operations — verified in test
+
+
+RBAC enforced — verified: a lower-privileged user cannot perform the action
+
+
+API endpoint documented in Swagger
+
+
+Error states handled with correct HTTP status codes and structured error response
+
+
+No console.log statements in production code; proper logger used
+
+
+Code reviewed by at least one other engineer before merge to main
+
+
+
+
+11. Open Questions & Decisions Required
+
+
+
+11.1 Product Decisions (CEO / COO to confirm)
+
+
+Is the Board a set of named user accounts in the platform? If so, confirm Board member names and email addresses for user provisioning. If not, how are Board approvals recorded?
+
+
+What is the approved SLA for each approval type? (e.g. Document Approval: 48h standard; Hire Request: 72h; Board Policy: 5 working days)
+
+
+Who is the Platform Administrator (super_admin) at launch? This person will manage user accounts, roles, and framework configuration.
+
+
+Should the vendor accounts (e.g. UHY James Advisory for Internal Audit) have access to the platform under the &apos;internal_auditor&apos; role, or remain external?
+
+
+Is Phase Tracker verified by a named verifier per deliverable, or does the Phase Owner bulk-verify all deliverables in a phase?
+
+
+
+
+
+11.2 Engineering Decisions (To be resolved in sprint planning)
+
+
+SSO integration: is there a corporate identity provider (e.g. Google Workspace, Azure AD) for SAML/OIDC, or will the platform manage credentials natively?
+
+
+Notification channels: in-app + email confirmed for v1.0. Should Slack or Microsoft Teams integration be included in E1 or deferred to v2.0?
+
+
+KPI data entry: v1.0 is manual entry. Which KPIs, if any, should be auto-populated via API from external systems (Sumsub, Chainalysis, Zand Bank) in v1.0?
+
+
+Mobile: should the platform be fully mobile-functional in E1, or is responsive &apos;read-only&apos; on mobile acceptable for E1, with full mobile in E2?
+
+
+Board Reporting Pack: is the E3 Board Report a generated PDF (via Puppeteer/headless Chrome), an Excel export, or a read-only in-app view?
+
+
+
+
+
+11.3 Regulatory Decisions (MLRO / Legal to confirm)
+
+
+VARA notification: which incident categories require VARA notification, and what is the notification timeline? (This drives P1 incident automation logic in M10)
+
+
+Record retention: VARA specifies 8 years for AML records. Does this extend to all platform records, or are there shorter retention windows for non-AML data?
+
+
+Evidence classification: which documents are classified &apos;Board Only&apos; vs &apos;Restricted&apos;? A classification matrix must be approved before M03 is implemented.
+
+
+
+
+12. Appendix
+
+
+
+12.1 McCoin 15 Critical Flows Reference
+
+ID
+
+Flow Name
+
+Tier
+
+Primary Accountable
+
+F01
+
+Customer Acquisition & Marketing
+
+T1
+
+Head of CX
+
+F02
+
+KYC / AML Onboarding
+
+T1
+
+MLRO
+
+F03
+
+Suitability & Appropriateness Assessment
+
+T1
+
+CCO
+
+F04
+
+Account Activation & Wallet Whitelisting
+
+T1
+
+MLRO / CCO
+
+F05
+
+Trade Order Execution (Buy / Sell)
+
+T1
+
+Legal & Compliance
+
+F06
+
+Deposit & Withdrawal Processing
+
+T1
+
+CFO
+
+F07
+
+Travel Rule Verification
+
+T1
+
+MLRO
+
+F08
+
+Customer Support & Complaint Handling
+
+T1
+
+Head of CX
+
+F09
+
+Account Review
+
+T Refresh & Offboarding
+
+1
+
+F10
+
+Regulatory Reporting — STR via goAML
+
+T1
+
+MLRO (sole authority)
+
+F11
+
+Compliance Monitoring & Alert Management
+
+T2
+
+MLRO
+
+F12
+
+Risk Assessment — EWRA & BRA
+
+T2
+
+MLRO / CRO
+
+F13
+
+Technology Incident & Cyber Response
+
+T2
+
+CISO
+
+F14
+
+Finance
+
+T Treasury & Capital Adequacy
+
+3
+
+F15
+
+HR — Staff Lifecycle (Hire
+
+T Train
+
+ Exit)
+
+
+
+
+
+12.2 McCoin 47 Documents — Policy Hierarchy Reference
+
+
+Level 1 (Board Policies — 9 documents): AML/CFT Policy, Risk Appetite Statement, Sanctions & TFS Policy, Three Lines of Defence Policy, Data Protection & Privacy Policy (PDPL), Conflict of Interest Policy, Whistleblowing Policy, Business Continuity & DR Policy, Remuneration Policy
+
+
+Level 2 (Operational Policies — 15 documents): Customer Onboarding, Trade Execution, Information Security, Financial Controls, HR, Outsourcing & Vendor Management, Travel Rule, Wallet Screening & KYT, Customer Complaints, Record Keeping & Audit Trail, Regulatory Reporting, Suitability & Appropriateness, Access Control & RBAC, Custody & Asset Safeguarding, Proliferation Financing
+
+
+Level 3 (SOPs — 15 documents): F01–F15, one SOP per critical flow
+
+
+Level 4 (Work Instructions — 8 documents): Sumsub KYC, Sumsub Travel Rule, Chainalysis Wallet Screening, Chainalysis KYT Alert Handling, goAML STR Filing, New Hire Access Provisioning, Staff Departure Access Revocation, EDD Case File Completion
+
+
+
+
+
+12.3 Vendor Technology Stack
+
+Vendor
+
+Role
+
+Platform Integration Notes
+
+Hex Trust MENA FZE
+
+Custodian
+
+Settlement integration — platform tracks integration status, not real-time transaction data
+
+Zand Bank
+
+Capital/Banking
+
+Capital adequacy reporting — CFO manually enters monthly capital figure
+
+Sumsub
+
+KYC / Travel Rule
+
+KYC rejection rate and Travel Rule compliance rate are KPI inputs — manual v1.0, API v2.0
+
+Chainalysis
+
+KYT / Screening
+
+Alert volume and risk score distribution are KPI inputs — manual v1.0, API v2.0
+
+goAML (UAE FIU)
+
+STR Filing
+
+STR filing status tracked manually in platform — no direct API to FIU portal
+
+UHY James Advisory
+
+Internal Audit
+
+Audit findings entered manually; assigned as validator for Exception closure
+
+AWS
+
+Infrastructure
+
+Platform infrastructure — not tracked as a vendor in the operational sense within the platform
+
+
+
+
+McCoin Virtual Assets L.L.C.  —  CONFIDENTIAL  —  For Engineering Use Only  —  Version 1.0  —  May 2026
+
+
